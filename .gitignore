@@ -1,0 +1,5 @@
+*.env
+*.local.json
+.claude/
+dist/
+node_modules/
