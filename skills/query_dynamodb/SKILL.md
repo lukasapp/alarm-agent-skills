@@ -1,5 +1,5 @@
 ---
-name: dynamodb-query
+name: query-dynamodb
 description: Alarm agent skill to query DynamoDB tables.
   Use when needing to look up items in DynamoDB for additional context on a received alarm.
 allowed-tools: Bash

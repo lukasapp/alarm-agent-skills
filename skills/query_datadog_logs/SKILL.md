@@ -1,5 +1,5 @@
 ---
-name: datadog-logs
+name: query-datadog-logs
 description: Alarm agent skill to query datadog logs. Use if possible when needing more context on a received alarm.
 allowed-tools: Bash
 ---
