@@ -1,5 +1,5 @@
 ---
-name: query-cloudwatch-logs
+name: cloudwatch-logs-query
 description: Alarm agent skill to query AWS CloudWatch logs. Use when needing more context on an alarm related to AWS services by fetching log events from a specific log group and time period.
 allowed-tools: Bash
 ---
@@ -8,7 +8,7 @@ allowed-tools: Bash
 
 ## Bundled Script
 
-### `scripts/query_cloudwatch_logs.ts`
+### `scripts/cloudwatch_logs_query.ts`
 
 Queries AWS CloudWatch Logs using the `FilterLogEvents` API and outputs matching log entries as JSON.
 
@@ -22,7 +22,7 @@ Queries AWS CloudWatch Logs using the `FilterLogEvents` API and outputs matching
 #### Usage
 
 ```bash
-npx tsx scripts/query_cloudwatch_logs.ts <log-group-name> [--from <time>] [--to <time>] [--filter <pattern>] [--limit <n>] [--region <region>]
+npx tsx scripts/cloudwatch_logs_query.ts <log-group-name> [--from <time>] [--to <time>] [--filter <pattern>] [--limit <n>] [--region <region>]
 ```
 
 > Important: Always specify the full log group name (e.g. `/ecs/my-service-prod`) and use `--filter` to narrow results to relevant log events.
@@ -40,11 +40,11 @@ npx tsx scripts/query_cloudwatch_logs.ts <log-group-name> [--from <time>] [--to 
 
 ```bash
 # Fetch recent logs from a log group
-npx tsx scripts/query_cloudwatch_logs.ts /ecs/my-service-prod
+npx tsx scripts/cloudwatch_logs_query.ts /ecs/my-service-prod
 
 # Fetch error logs within a specific time range
-npx tsx scripts/query_cloudwatch_logs.ts /ecs/my-service-prod --filter ERROR --from 2026-02-18T00:00:00Z --to 2026-02-18T01:00:00Z --limit 50
+npx tsx scripts/cloudwatch_logs_query.ts /ecs/my-service-prod --filter ERROR --from 2026-02-18T00:00:00Z --to 2026-02-18T01:00:00Z --limit 50
 
 # Fetch logs matching a complex filter pattern
-npx tsx scripts/query_cloudwatch_logs.ts /aws/lambda/my-function --filter '?ERROR ?TimeoutException' --region us-east-1
+npx tsx scripts/cloudwatch_logs_query.ts /aws/lambda/my-function --filter '?ERROR ?TimeoutException' --region us-east-1
 ```

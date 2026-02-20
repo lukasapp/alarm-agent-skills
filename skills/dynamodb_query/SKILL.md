@@ -1,5 +1,5 @@
 ---
-name: query-dynamodb
+name: dynamodb-query
 description: Alarm agent skill to query DynamoDB tables.
   Use when needing to look up items in DynamoDB for additional context on a received alarm.
 allowed-tools: Bash
@@ -9,7 +9,7 @@ allowed-tools: Bash
 
 ## Bundled Script
 
-### `scripts/query_dynamodb.ts`
+### `scripts/dynamodb_query.ts`
 
 Queries or scans an AWS DynamoDB table and outputs matching items as JSON.
 
@@ -21,8 +21,8 @@ Queries or scans an AWS DynamoDB table and outputs matching items as JSON.
 #### Usage
 
 ```bash
-npx tsx scripts/query_dynamodb.ts <table-name> --partition-key <key> --partition-value <value> [options]
-npx tsx scripts/query_dynamodb.ts <table-name> --scan [--filter <expression>] [options]
+npx tsx scripts/dynamodb_query.ts <table-name> --partition-key <key> --partition-value <value> [options]
+npx tsx scripts/dynamodb_query.ts <table-name> --scan [--filter <expression>] [options]
 ```
 
 > Important: Always specify the table name and use query mode with partition key when possible. Only fall back to `--scan` for exploratory lookups.
@@ -43,14 +43,14 @@ npx tsx scripts/query_dynamodb.ts <table-name> --scan [--filter <expression>] [o
 
 ```bash
 # Query items by partition key
-npx tsx scripts/query_dynamodb.ts orders --partition-key userId --partition-value user-123
+npx tsx scripts/dynamodb_query.ts orders --partition-key userId --partition-value user-123
 
 # Query with partition and sort key
-npx tsx scripts/query_dynamodb.ts orders --partition-key userId --partition-value user-123 --sort-key createdAt --sort-value 2026-02-18T00:00:00Z
+npx tsx scripts/dynamodb_query.ts orders --partition-key userId --partition-value user-123 --sort-key createdAt --sort-value 2026-02-18T00:00:00Z
 
 # Scan a table with a limit
-npx tsx scripts/query_dynamodb.ts events --scan --limit 10
+npx tsx scripts/dynamodb_query.ts events --scan --limit 10
 
 # Scan with a filter expression
-npx tsx scripts/query_dynamodb.ts events --scan --filter "status = :s" --limit 20
+npx tsx scripts/dynamodb_query.ts events --scan --filter "status = :s" --limit 20
 ```

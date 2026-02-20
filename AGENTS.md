@@ -66,13 +66,13 @@ Contains TypeScript files the agent executes via `npx tsx`. Each script should:
 - Print errors to stderr and exit with a non-zero code on failure.
 - Include a `--help` style usage message when called without required arguments.
 
-### Reference: `datadog_logs`
+### Reference: `datadog_logs_query`
 
 ```
-skills/datadog_logs/
+skills/datadog_logs_query/
 ├── SKILL.md                          # Metadata + usage docs
 └── scripts/
-    └── query_datadog_logs.ts         # Queries Datadog Logs Search API
+    └── datadog_logs_query.ts         # Queries Datadog Logs Search API
 ```
 
 ## Best Practices and Improvements

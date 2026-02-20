@@ -1,5 +1,5 @@
 ---
-name: query-datadog-logs
+name: datadog-logs-query
 description: Alarm agent skill to query datadog logs. Use if possible when needing more context on a received alarm.
 allowed-tools: Bash
 ---
@@ -8,7 +8,7 @@ allowed-tools: Bash
 
 ## Bundled Script
 
-### `scripts/query_datadog_logs.ts`
+### `scripts/datadog_logs_query.ts`
 
 Queries the Datadog Logs Search API (`POST /api/v2/logs/events/search`) and outputs matching log entries as JSON.
 
@@ -19,7 +19,7 @@ Queries the Datadog Logs Search API (`POST /api/v2/logs/events/search`) and outp
 #### Usage
 
 ```bash
-npx tsx scripts/query_datadog_logs.ts <query> [--from <time>] [--to <time>] [--limit <n>] [--site <site>]
+npx tsx scripts/datadog_logs_query.ts <query> [--from <time>] [--to <time>] [--limit <n>] [--site <site>]
 ```
 
 > Important: Always include the `service` and `env` to the query to make sure to only get relavent logs.
@@ -36,8 +36,8 @@ npx tsx scripts/query_datadog_logs.ts <query> [--from <time>] [--to <time>] [--l
 
 ```bash
 # Fetch recent error logs for a service
-npx tsx scripts/query_datadog_logs.ts 'service:web status:error'
+npx tsx scripts/datadog_logs_query.ts 'service:web status:error'
 
 # Fetch logs within a specific time range
-npx tsx scripts/query_datadog_logs.ts 'host:prod-1' --from 2026-02-18T00:00:00Z --to 2026-02-18T01:00:00Z --limit 20
+npx tsx scripts/datadog_logs_query.ts 'host:prod-1' --from 2026-02-18T00:00:00Z --to 2026-02-18T01:00:00Z --limit 20
 ```

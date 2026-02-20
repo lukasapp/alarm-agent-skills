@@ -72,7 +72,7 @@ async function main() {
 
   if (args.length < 1 || args[0] === "--help") {
     console.error(
-      "Usage: query_cloudwatch_logs.ts <log-group-name> [--from <time>] [--to <time>] [--filter <pattern>] [--limit <n>] [--region <region>]",
+      "Usage: cloudwatch_logs_query.ts <log-group-name> [--from <time>] [--to <time>] [--filter <pattern>] [--limit <n>] [--region <region>]",
     );
     console.error("");
     console.error("Arguments:");

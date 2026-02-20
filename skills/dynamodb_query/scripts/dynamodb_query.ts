@@ -19,10 +19,10 @@ interface QueryResult {
 
 function printUsage(): void {
   console.error(
-    "Usage: query_dynamodb.ts <table-name> --partition-key <key> --partition-value <value> [options]",
+    "Usage: dynamodb_query.ts <table-name> --partition-key <key> --partition-value <value> [options]",
   );
   console.error(
-    "       query_dynamodb.ts <table-name> --scan [--filter <expression>] [options]",
+    "       dynamodb_query.ts <table-name> --scan [--filter <expression>] [options]",
   );
   console.error("");
   console.error("Arguments:");
@@ -31,21 +31,15 @@ function printUsage(): void {
   console.error("  --partition-value   Partition key value to look up");
   console.error("  --sort-key          Sort key attribute name");
   console.error("  --sort-value        Sort key value (exact match)");
-  console.error(
-    '  --filter            Filter expression (e.g. "status = :s")',
-  );
+  console.error('  --filter            Filter expression (e.g. "status = :s")');
   console.error("  --scan              Use Scan instead of Query");
   console.error(
     "  --limit             Max number of items to return (default: 50)",
   );
-  console.error(
-    "  --region            AWS region (default: eu-central-1)",
-  );
+  console.error("  --region            AWS region (default: eu-central-1)");
   console.error("");
   console.error("Environment variables:");
-  console.error(
-    "  AWS_ACCESS_KEY_ID      AWS access key (or use AWS_PROFILE)",
-  );
+  console.error("  AWS_ACCESS_KEY_ID      AWS access key (or use AWS_PROFILE)");
   console.error("  AWS_SECRET_ACCESS_KEY  AWS secret key");
   console.error(
     "  AWS_REGION             AWS region (overridden by --region flag)",

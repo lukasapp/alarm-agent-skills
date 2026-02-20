@@ -65,7 +65,7 @@ async function main() {
 
   if (args.includes("--help")) {
     console.error(
-      "Usage: search_cloudwatch_log_groups.ts [--prefix <prefix>] [--limit <n>] [--region <region>]",
+      "Usage: cloudwatch_log_groups_search.ts [--prefix <prefix>] [--limit <n>] [--region <region>]",
     );
     console.error("");
     console.error("Arguments:");

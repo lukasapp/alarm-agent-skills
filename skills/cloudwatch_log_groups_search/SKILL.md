@@ -1,5 +1,5 @@
 ---
-name: search-cloudwatch-log-groups
+name: cloudwatch-log-groups-search
 description: Alarm agent skill to search for AWS CloudWatch log groups by name prefix. Use when you need to discover or identify the correct log group name before querying logs, or when an alarm references a service but the exact log group name is unknown.
 allowed-tools: Bash
 ---
@@ -8,7 +8,7 @@ allowed-tools: Bash
 
 ## Bundled Script
 
-### `scripts/search_cloudwatch_log_groups.ts`
+### `scripts/cloudwatch_log_groups_search.ts`
 
 Searches AWS CloudWatch log groups using the `DescribeLogGroups` API and outputs matching log groups as JSON.
 
@@ -22,7 +22,7 @@ Searches AWS CloudWatch log groups using the `DescribeLogGroups` API and outputs
 #### Usage
 
 ```bash
-npx tsx scripts/search_cloudwatch_log_groups.ts [--prefix <prefix>] [--limit <n>] [--region <region>]
+npx tsx scripts/cloudwatch_log_groups_search.ts [--prefix <prefix>] [--limit <n>] [--region <region>]
 ```
 
 > Important: Use `--prefix` to narrow results. Common prefixes include `/ecs/`, `/aws/lambda/`, `/aws/rds/`, or a service name.
@@ -37,14 +37,14 @@ npx tsx scripts/search_cloudwatch_log_groups.ts [--prefix <prefix>] [--limit <n>
 
 ```bash
 # List all log groups
-npx tsx scripts/search_cloudwatch_log_groups.ts
+npx tsx scripts/cloudwatch_log_groups_search.ts
 
 # Search for ECS service log groups
-npx tsx scripts/search_cloudwatch_log_groups.ts --prefix /ecs/
+npx tsx scripts/cloudwatch_log_groups_search.ts --prefix /ecs/
 
 # Search for a specific service
-npx tsx scripts/search_cloudwatch_log_groups.ts --prefix /ecs/my-service --region us-east-1
+npx tsx scripts/cloudwatch_log_groups_search.ts --prefix /ecs/my-service --region us-east-1
 
 # Search for Lambda function log groups
-npx tsx scripts/search_cloudwatch_log_groups.ts --prefix /aws/lambda/ --limit 20
+npx tsx scripts/cloudwatch_log_groups_search.ts --prefix /aws/lambda/ --limit 20
 ```

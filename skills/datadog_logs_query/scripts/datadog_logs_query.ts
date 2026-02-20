@@ -94,7 +94,7 @@ async function main() {
 
   if (args.length < 1) {
     console.error(
-      "Usage: query_datadog_logs.ts <query> [--from <time>] [--to <time>] [--limit <n>] [--site <site>]",
+      "Usage: datadog_logs_query.ts <query> [--from <time>] [--to <time>] [--limit <n>] [--site <site>]",
     );
     console.error("");
     console.error("Arguments:");
